@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gereja Gkpb philadelphia</title>
+    
+    <link rel="icon" href="favicon-gereja.png" type="image/png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+    
+    :root {
+            --primary-color: #1a237e; /* Deep Navy Blue */
+            --accent-color: #ffb300; /* Gold/Amber */
+            --secondary-text: #bdbdbd;
+            --text-dark: #212121;
+            --text-light: #ffffff;
+            --bg-light: #f5f5f5;
+            --bg-dark: #121212; /* Hampir Hitam */
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+
+        .header {
+            background: var(--bg-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.5);
+            overflow: hidden; 
+        }
+        
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        #video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            z-index: 1;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            color: var(--text-light);
+            max-width: 900px;
+            animation: fadeUp 1s ease-out; 
+        }
+        
+        .bible-verse {
+            font-size: 1.3rem;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 25px;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid var(--accent-color);
+            line-height: 1.4;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-top: 15px;
+        }
+
+
+        .section {
+            padding: 100px 5%;
+            text-align: center;
+        }
+        
+        .section-dark {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-dark h2 {
+            color: var(--accent-color);
+        }
+
+        .section > p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-bottom: 60px;
+        }
+
+        /* Jadwal Ibadah */
+        .service-times-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 48%;
+            text-align: left;
+            border-top: 8px solid var(--primary-color);
+            transition: transform 0.4s, box-shadow 0.4s;
+            animation: fadeUp 1s ease-out 0.3s backwards; 
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        /* Kartu Pelayan (Majelis/Pendeta) */
+        .staff-grid {
+            /* Batasi maksimal kolom */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .staff-card {
+            /* Tinggi minimum agar semua kartu seragam dan rapi */
+            min-height: 250px; 
+            
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+            animation: fadeUp 1s ease-out 0.5s backwards; 
+        }
+
+        .staff-img-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            overflow: hidden; 
+            border: 4px solid var(--accent-color);
+        }
+        
+        /* Sosial Media / Kontak (Ukuran Diperbesar) */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px; 
+            margin-top: 35px;
+        }
+
+        .social-link {
+            width: 70px; 
+            height: 70px; 
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem; /* Ukuran ikon diperbesar */
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: rotate(10deg);
+        }
+
+        /* FOOTER SEDERHANA DAN RAPI */
+        .footer {
+            background: var(--bg-dark);
+            color: var(--secondary-text);
+            text-align: center; 
+            padding: 30px 5%; 
+            font-size: 0.9rem;
+            border-top: 6px solid var(--accent-color);
+        }
+
+        .footer-logo {
+            margin: 0 auto 15px; 
+            height: 50px; 
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.4));
+            display: block; 
+        }
+
+        .footer-info p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .footer-copyright {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--secondary-text);
+        }
+
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.4rem;
+            }
+            .service-times-grid {
+                flex-direction: column;
+                gap: 25px;
+            }
+            .service-card {
+                width: 100%;
+                padding: 30px;
+            }
+            
+            .staff-grid {
+                /* Di layar kecil, paksa minimal 2 kolom agar tidak terlalu panjang ke bawah */
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .footer-info p {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            /* Di layar sangat kecil, biarkan 1 kolom untuk Majelis */
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+            .social-link {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <a href="#" class="logo-link">
+                <div class="logo-icon" title="Logo GKPB Philadelphia">
+                    <img src="nama-logo-anda.png" alt="Logo Gereja Philadelphia" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+            </a>
+            <a href="#">philadelphia Legian</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop id="video-background">
+            <source src="gereja.mp4.mp4" type="video/mp4">
+            Browser Anda tidak mendukung tag video.
+        </video>
+        
+        <div class="hero-content">
+            <div class="bible-verse">
+                "Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya." - **Yohanes 1:5**
+            </div>
+            <h1>Menemukan Tujuan Abadi. Berjalan dalam Terang.</h1>
+            <p>Sebuah Komunitas yang Berakar pada Iman, Mengubah Dunia dengan Kasih.</p>
+        </div>
+    </section>
+
+    <section id="ibadah" class="section">
+        <h2>Pelayanan Utama Mingguan</h2>
+        <p>Mari hadiri dan bersekutu bersama kami dalam waktu yang ditetapkan.</p>
+        
+        <div class="service-times-grid">
+            
+            <div class="service-card">
+                <h3>Ibadah Pagi</h3>
+                <div class="time"><i class="far fa-clock"></i> 08:00 WITA</div>
+                <div class="theme">Pelayanan I: pdt.finsensius aoematan s.pd</div>
+            </div>
+
+            <div class="service-card">
+                <h3>Ibadah Sore</h3>
+                <div class="time"><i class="far fa-clock"></i> 18:00 WITA</div>
+                <div class="theme">Pelayanan II: pdt. finsensius aoematan s.pd</div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section id="pelayan" class="section section-dark">
+        <h2 style="color: var(--accent-color);">Badan Pelayan & Majelis</h2>
+        <p style="color: var(--secondary-text);">Melayani dengan integritas dan panggilan yang kudus.</p>
+        
+        <div class="staff-grid">
+            
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-pdt-finsen.jpg" alt="Foto Pdt. Finsensius" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Pdt. finsensius aoematan s.pd</h3>
+                <p>Pendeta Utama</p>
+            </div>
+            
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-1.jpg" alt="Foto Majelis 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 1</h3>
+                <p>Ketua Majelis</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-2.jpg" alt="Foto Majelis 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 2</h3>
+                <p>Ketua Bidang Diakonia</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-3.jpg" alt="Foto Majelis 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 3</h3>
+                <p>Sekretaris Umum</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-4.jpg" alt="Foto Majelis 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 4</h3>
+                <p>Bendahara</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-5.jpg" alt="Foto Majelis 5" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 5</h3>
+                <p>Liturgi & Sakramen</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-6.jpg" alt="Foto Majelis 6" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 6</h3>
+                <p>Komunikasi & Media</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-7.jpg" alt="Foto Majelis 7" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 7</h3>
+                <p>Pendidikan Agama</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-8.jpg" alt="Foto Majelis 8" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 8</h3>
+                <p>Pelayanan Musik</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-9.jpg" alt="Foto Majelis 9" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 9</h3>
+                <p>Pemuda/Remaja</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-10.jpg" alt="Foto Majelis 10" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 10</h3>
+                <p>Sekolah Minggu</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-11.jpg" alt="Foto Majelis 11" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 11</h3>
+                <p>Humas & Kemitraan</p>
+            </div>
+            <div class="staff-card">
+                <div class="staff-img-container">
+                    <img src="foto-majelis-12.jpg" alt="Foto Majelis 12" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <h3>Nama Majelis 12</h3>
+                <p>Pengelolaan Aset</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="kontak" class="section">
+        <h2>Jejaring Komunitas</h2>
+        <p>Terhubung & berkarya bersama kami melalui platform digital.</p>
+        
+       <div class="social-links">
+            <a href="https://wa.me/6281215625810?m%2C%20saya%20ingin%20bertanya%20tentang%20jadwal%20ibadah" target="_blank" class="social-link" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://instagram.com/@gkpbphiladelphia" target="_blank" class="social-link" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://tiktok.com/@gkpb.philadelphia" target="_blank" class="social-link" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://youtube.com/@gkpbphiladelphialegian6945" target="_blank" class="social-link" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://gkpblegian.org/" target="_blank" class="social-link" title="Website Resmi">
+                <i class="fas fa-globe"></i> 
+            </a>
+            <a href="https://maps.app.goo.gl/ZsxA8DSXqvLf7CiZ7" target="_blank" class="social-link" title="Lokasi Gereja">
+                <i class="fas fa-map-marker-alt"></i> 
+            </a>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 1.1rem; font-weight: 600;">Pusat Informasi WA: +62 812 3456 7890</p>
+    </section>
+
+    <footer class="footer">
+        
+        <img src="logo gereja legian.png" alt="Logo Gereja" class="footer-logo"> 
+        
+        <div class="footer-info">
+            <p>
+                <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: var(--accent-color);"></i> 
+                Jl. Patimura No.25, Legian, Kec. Kuta, Kabupaten Badung,Bali
+            </p>
+            <p>
+                <i class="fas fa-phone-alt" style="margin-right: 5px; color: var(--accent-color);"></i> 
+                Informasi & Call center: +62 812-1562-5810
+            </p>
+            <p>
+                <i class="far fa-envelope" style="margin-right: 5px; color: var(--accent-color);"></i> 
+                Email: info@gkpblegian.org
+            </p>
+        </div>
+
+        <div class="footer-copyright">
+            <p>Hak Cipta © 2025 GKPB Philadelphia Legian. Diberkati untuk Memberkati.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
